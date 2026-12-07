@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué construyo</title>
+<meta name="claude:search" content="One-page portfolio for a web developer named Keiber. Opens with an animated cinematic studio-desk banner video, then presents three service lines — custom web systems, premium animated e-commerce, and content automation — each with real live example links and follower-growth numbers. A dark, premium single-screen landing page used to introduce himself to a potential client.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* committed single dark world · ink + warm paper text + amber signal accent */
+    --bg:#101217; --panel:#171a21; --panel-2:#1c2029;
+    --line:#2a2f3a; --text:#eef0f4; --muted:#9aa2b1;
+    --accent:#e8b15c; --accent-soft:#f0c889;
+    --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,sans-serif;
+    /* layout: narrow single column, animated banner hero over three stacked service cards */
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{
+    font-family:var(--body); color:var(--text); line-height:1.55;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    padding:0 20px calc(48px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:720px;margin:0 auto}
+
+  /* banner + intro */
+  .banner{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:0;overflow:hidden;
+    height:clamp(210px,44vw,440px);background:#0b0d11}
+  .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;
+    background:linear-gradient(transparent,var(--bg));pointer-events:none}
+  .intro{margin-top:24px}
+  .eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+    font-weight:600;margin-bottom:12px}
+  h1{font-family:var(--display);font-weight:600;letter-spacing:-.5px;
+    font-size:clamp(30px,7vw,50px);line-height:1.05;text-wrap:balance}
+  h1 em{font-style:italic;color:var(--accent-soft)}
+  .lead{color:var(--muted);font-size:clamp(16px,2.6vw,19px);max-width:52ch;margin:20px 0 0}
+
+  /* cards */
+  main{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+  .card{background:linear-gradient(180deg,var(--panel),#14171d);border:1px solid var(--line);border-radius:18px;
+    padding:26px 24px;position:relative;overflow:hidden;box-shadow:0 12px 30px -18px rgba(0,0,0,.7)}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.75}
+  .idx{font-family:var(--display);font-size:15px;color:var(--accent);font-weight:600}
+  .card h2{font-family:var(--display);font-weight:600;font-size:clamp(20px,4vw,25px);
+    margin:6px 0 10px;letter-spacing:-.2px}
+  .card p{color:var(--muted);font-size:15.5px;max-width:52ch}
+  .links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  a.chip{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--text);
+    background:var(--panel-2);border:1px solid var(--line);border-radius:999px;
+    padding:9px 14px;font-size:14px;font-weight:500;transition:border-color .2s,transform .2s,background .2s}
+  a.chip:hover,a.chip:focus-visible{border-color:var(--accent);background:#20242e;transform:translateY(-1px);outline:none}
+  a.chip .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  a.chip.live .dot{animation:pulse 2s ease-in-out infinite}
+  .note{font-size:13px;color:var(--muted);margin-top:14px}
+  .note b{color:var(--text)}
+  a.chip::after{content:"\2197";color:var(--accent);font-weight:700;margin-left:3px;font-size:13px}
+  .tap{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13.5px;font-weight:600;
+    color:var(--accent-soft);background:rgba(232,177,92,.09);border:1px solid rgba(232,177,92,.28);
+    padding:9px 14px;border-radius:999px;line-height:1}
+  .tap .hand{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+
+  /* stat row for growth */
+  .stat{display:flex;align-items:baseline;gap:12px;margin:16px 0 2px;flex-wrap:wrap}
+  .stat .big{font-family:var(--display);font-size:clamp(28px,6vw,38px);font-weight:600;color:var(--accent-soft);
+    font-variant-numeric:tabular-nums}
+  .stat .cap{font-size:14px;color:var(--muted)}
+
+  /* close */
+  .close{margin-top:34px;text-align:center;padding:30px 20px;border:1px dashed var(--line);border-radius:18px}
+  .close h3{font-family:var(--display);font-weight:600;font-size:clamp(20px,4vw,26px);letter-spacing:-.2px}
+  .close p{color:var(--muted);margin-top:8px;font-size:15.5px}
+  .contact{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  a.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14.5px;
+    padding:12px 20px;border-radius:999px;transition:transform .2s,filter .2s}
+  a.btn:hover,a.btn:focus-visible{transform:translateY(-1px);filter:brightness(1.06);outline:none}
+  a.btn.wa{background:var(--accent);color:#1a1205}
+  a.btn.mail{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
+  .contact-plain{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .contact-plain b{color:var(--text);font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;letter-spacing:.02em}
+
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,177,92,.5)}50%{box-shadow:0 0 0 5px rgba(232,177,92,0)}}
+
+  /* reveal on load — from a visible resting state */
+  .r{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  header{animation-delay:.02s}
+  .intro{animation-delay:.14s}
+  main .card:nth-child(1){animation-delay:.26s}
+  main .card:nth-child(2){animation-delay:.38s}
+  main .card:nth-child(3){animation-delay:.50s}
+  .close{animation-delay:.62s}
+  @media (prefers-reduced-motion:reduce){
+    .r{opacity:1;transform:none;animation:none}
+    a.chip.live .dot{animation:none}
+    .tap .hand{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="r">
+    <div class="banner">
+      <video class="hero-vid" autoplay muted loop playsinline preload="auto" poster="banner_poster.jpg" aria-hidden="true">
+        <source src="banner.mp4" type="video/mp4">
+      </video>
+    </div>
+  </header>
+
+  <div class="intro r">
+    <div class="eyebrow">Keiber · Desarrollo &amp; contenido</div>
+    <h1>Construyo productos digitales <em>completos</em>, de punta a punta.</h1>
+    <p class="lead">No me encasillo en un solo rol: de la lógica que corre por detrás hasta lo que ve el usuario. Trabajo en tres frentes — y cada uno ya tiene algo funcionando en la calle.</p>
+  </div>
+
+  <main>
+
+    <section class="card r">
+      <div class="idx">01</div>
+      <h2>Sistemas web a medida</h2>
+      <p>La web completa más toda la lógica del negocio: planes, usuarios, formularios, flujos de alta. Hecho desde cero, pensado para cómo funciona tu negocio — no una plantilla.</p>
+      <div class="links">
+        <a class="chip live" href="https://fadmedical.com.ar/" target="_blank" rel="noopener"><span class="dot"></span>Fadmedical — en vivo</a>
+      </div>
+      <div class="tap"><span class="hand">👆</span> Presiona para ver el trabajo en vivo</div>
+      <p class="note"><b>Fadmedical:</b> una cobertura médica donde armamos el sistema entero — comparador de planes, afiliación y toda la lógica por detrás.</p>
+    </section>
+
+    <section class="card r">
+      <div class="idx">02</div>
+      <h2>E-commerce premium</h2>
+      <p>Tiendas online que venden y se ven de primer nivel: animadas, con movimiento, con esa sensación "cara" que hace sentir seria a la marca. Este es el nivel que entregamos:</p>
+      <div class="links">
+        <a class="chip" href="https://teenage.engineering/store" target="_blank" rel="noopener"><span class="dot"></span>Teenage Engineering</a>
+        <a class="chip" href="https://nothing.tech" target="_blank" rel="noopener"><span class="dot"></span>Nothing</a>
+        <a class="chip" href="https://www.gentlemonster.com/int/en" target="_blank" rel="noopener"><span class="dot"></span>Gentle Monster</a>
+      </div>
+      <div class="tap"><span class="hand">👆</span> Toca cualquiera para abrir la tienda</div>
+    </section>
+
+    <section class="card r">
+      <div class="idx">03</div>
+      <h2>Automatización de contenido</h2>
+      <p>Sistemas que generan y publican contenido en automático — y hacen crecer la cuenta. Dos cuentas que escalamos de cero a referencia en su nicho:</p>
+      <div class="stat">
+        <span class="big">~2.000&nbsp;→&nbsp;17.000</span>
+        <span class="cap">seguidores sumados · ≈ 8× de crecimiento</span>
+      </div>
+      <div class="links">
+        <a class="chip" href="https://www.instagram.com/sanlazarovzla/" target="_blank" rel="noopener"><span class="dot"></span>@sanlazarovzla · 8.9K</a>
+        <a class="chip" href="https://www.instagram.com/vantagejiujitsu/" target="_blank" rel="noopener"><span class="dot"></span>@vantagejiujitsu · 8K</a>
+      </div>
+      <div class="tap"><span class="hand">👆</span> Toca para ver las cuentas</div>
+      <p class="note">Cada una partió de ~1.000 seguidores, con el motor de contenido corriendo por detrás.</p>
+    </section>
+
+  </main>
+
+  <section class="close r">
+    <h3>¿Qué necesita tu negocio?</h3>
+    <p>Cuéntame y te digo cómo lo armaría — el sistema completo, no una parte suelta.</p>
+    <div class="contact">
+      <a class="btn wa" href="https://wa.me/5491170652471?text=Hola%20Keiber%2C%20vi%20tu%20portafolio%20y%20quiero%20contarte%20un%20proyecto" target="_blank" rel="noopener">💬 Escríbeme por WhatsApp</a>
+      <a class="btn mail" href="mailto:keiberhernandez.ve@gmail.com">✉️ Correo</a>
+    </div>
+    <p class="contact-plain">WhatsApp <b>+54 9 11 7065 2471</b> &nbsp;·&nbsp; <b>keiberhernandez.ve@gmail.com</b></p>
+  </section>
+
+  <footer>Keiber · 2026</footer>
+
+</div>
+</body>
+</html>
