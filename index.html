@@ -71,16 +71,14 @@
   .stat .big{font-family:var(--display);font-size:clamp(28px,6vw,38px);font-weight:600;color:var(--accent-soft);
     font-variant-numeric:tabular-nums}
   .stat .cap{font-size:14px;color:var(--muted)}
-  .accounts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-  .acct{display:flex;align-items:center;gap:13px;background:var(--panel-2);border:1px solid var(--line);
-    border-radius:14px;padding:11px 14px}
-  .acct img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;
-    border:1px solid var(--line);background:#0b0d11}
-  .acct .who{flex:1;min-width:0}
-  .acct .h{font-weight:600;font-size:15px;color:var(--text)}
-  .acct .s{font-size:12.5px;color:var(--muted);margin-top:1px}
-  .acct .f{font-family:var(--display);font-weight:600;color:var(--accent-soft);font-size:18px;
-    font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .shots{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+  .shot{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;
+    box-shadow:0 12px 30px -18px rgba(0,0,0,.7)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:11px 14px;font-size:13px;color:var(--muted);background:var(--panel-2);border-top:1px solid var(--line)}
+  .shot .cap b{color:var(--text)}
+  .shot .cap .g{color:var(--accent-soft);font-weight:600;font-variant-numeric:tabular-nums}
 
   /* close */
   .close{margin-top:34px;text-align:center;padding:30px 20px;border:1px dashed var(--line);border-radius:18px}
@@ -164,17 +162,15 @@
         <span class="big">~2.000&nbsp;→&nbsp;17.000</span>
         <span class="cap">seguidores sumados · ≈ 8× de crecimiento</span>
       </div>
-      <div class="accounts">
-        <div class="acct">
-          <img src="ig_sanlazaro.jpg" alt="Foto de perfil de @sanlazarovzla">
-          <div class="who"><div class="h">@sanlazarovzla</div><div class="s">Orden San Lázaro · Venezuela</div></div>
-          <div class="f">8.9K</div>
-        </div>
-        <div class="acct">
-          <img src="ig_vantage.jpg" alt="Foto de perfil de @vantagejiujitsu">
-          <div class="who"><div class="h">@vantagejiujitsu</div><div class="s">Academia de Jiu Jitsu · Australia</div></div>
-          <div class="f">8K</div>
-        </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="shot_sanlazaro.jpg" alt="Perfil de Instagram @sanlazarovzla con 8.876 seguidores">
+          <figcaption class="cap"><span><b>@sanlazarovzla</b> · Orden San Lázaro, Venezuela</span><span class="g">~1.000 → 8.9K</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="shot_vantage.jpg" alt="Perfil de Instagram @vantagejiujitsu con 8.039 seguidores">
+          <figcaption class="cap"><span><b>@vantagejiujitsu</b> · Academia BJJ, Australia</span><span class="g">~1.000 → 8K</span></figcaption>
+        </figure>
       </div>
       <p class="note">Cada una partió de ~1.000 seguidores, con el motor de contenido corriendo por detrás. Puedes buscarlas en Instagram como <b>@sanlazarovzla</b> y <b>@vantagejiujitsu</b>.</p>
     </section>
